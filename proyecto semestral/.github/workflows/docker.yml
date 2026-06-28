@@ -1,0 +1,32 @@
+name: CI/CD Docker Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir frontend
+        run: |
+          cd front_despacho
+          docker build -t front-despacho .
+
+  build-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir backend
+        run: |
+          cd back-Despachos_SpringBoot/Springboot-API-REST
+          docker build -t back-despachos .
